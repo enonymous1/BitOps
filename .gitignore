@@ -30,3 +30,14 @@
 *.exe
 *.out
 *.app
+bit_manipulation
+
+# Build files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+build/
+
+# IDE settings
+.vscode/

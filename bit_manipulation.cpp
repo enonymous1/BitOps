@@ -1,94 +1,171 @@
-#include <iostream> // Include the iostream library for input/output operations
-#include <climits> // Include the climits library for limits of integral types
-using namespace std; // Use the standard namespace
+#include <iostream>
+#include <limits>
+#include <string>
 
-unsigned int bitField = 2021; // Define a global variable bitField
+static constexpr unsigned int INITIAL_BITFIELD = 2021;
+static constexpr int MIN_BIT_INDEX = 0;
+static constexpr int MAX_BIT_INDEX = 31;
 
-// Function prototypes
-int validateInt(); // Function to validate integer input
-void TurnOn(int bit); // Function to turn on a specific bit
-void TurnOff(int bit); // Function to turn off a specific bit
-void Toggle(int bit); // Function to toggle a specific bit
-void Negate(); // Function to negate all bits
-void LeftShift(); // Function to perform left shift operation
-void RightShift(); // Function to perform right shift operation
-void PrintBits(); // Function to print the bits
-
+int validateInt(const std::string& prompt, int minValue, int maxValue);
+int promptBitIndex();
+void printMenu(unsigned int currentValue);
+void printBits(unsigned int value);
+unsigned int turnOn(unsigned int value, int bit);
+unsigned int turnOff(unsigned int value, int bit);
+unsigned int toggle(unsigned int value, int bit);
+unsigned int negateBits(unsigned int value);
+unsigned int leftShift(unsigned int value);
+unsigned int rightShift(unsigned int value);
 
 int main()
 {
-    // Print the initial menu
-    cout << "------------------------Bit Manipulation------------------------\n";
-    cout << "\n\tbitField == " << bitField;
-    cout << "\n\n\tBits:\t";
-    PrintBits();
-    cout << "\n\n\t\t1) TurnOn\n\t\t2) TurnOff\n\t\t3) Toggle\n\t\t4) Negate\n\t\t5) Left Shift\n\t\t6) Right Shift";
-    cout << "\n\n\tEnter the number of the operation you'd like to perform: ";
-    int choice1 = validateInt(); // Get the user's choice
-    int choice2;
-    if (choice1 < 4)
+    unsigned int bitField = INITIAL_BITFIELD;
+    bool running = true;
+
+    while (running)
     {
-        cout << "\n\n\tChoose bit index to perform operation on (0-31): ";
-        choice2 = validateInt(); // Get the bit index if necessary
+        printMenu(bitField);
+        int choice = validateInt("\n\tEnter the number of the operation you'd like to perform: ", 1, 7);
+
+        std::cout << "\n";
+
+        switch (choice)
+        {
+            case 1:
+            {
+                int bit = promptBitIndex();
+                bitField = turnOn(bitField, bit);
+                std::cout << "\tTurned on bit " << bit << "!\n";
+                break;
+            }
+            case 2:
+            {
+                int bit = promptBitIndex();
+                bitField = turnOff(bitField, bit);
+                std::cout << "\tTurned off bit " << bit << "!\n";
+                break;
+            }
+            case 3:
+            {
+                int bit = promptBitIndex();
+                bitField = toggle(bitField, bit);
+                std::cout << "\tToggled bit " << bit << "!\n";
+                break;
+            }
+            case 4:
+                bitField = negateBits(bitField);
+                std::cout << "\tNegated bitField!\n";
+                break;
+            case 5:
+                bitField = leftShift(bitField);
+                std::cout << "\tLeft shifted bitField!\n";
+                break;
+            case 6:
+                bitField = rightShift(bitField);
+                std::cout << "\tRight shifted bitField!\n";
+                break;
+            case 7:
+                running = false;
+                continue;
+            default:
+                std::cout << "\tInvalid choice. Please choose a valid option.\n";
+                continue;
+        }
+
+        std::cout << "\n\tbitField == " << bitField << "\n";
+        std::cout << "\tBits:\t";
+        printBits(bitField);
+        std::cout << "\n\n";
     }
-    // Perform the chosen operation
-    switch (choice1)
+
+    std::cout << "Exiting BitOps.\n";
+    return 0;
+}
+
+int validateInt(const std::string& prompt, int minValue, int maxValue)
+{
+    int value = 0;
+
+    while (true)
     {
-        case 1: TurnOn(choice2); cout << "\n\tTurned on bit " << choice2 << "!\n\n\t\t"; PrintBits(); break;
-        case 2: TurnOff(choice2); cout << "\n\tTurned off bit " << choice2 << "!\n\n\t\t"; PrintBits(); break;
-        case 3: Toggle(choice2); cout << "\n\tToggled bit " << choice2 << "!\n\n\t\t"; PrintBits(); break;
-        case 4: Negate(); cout << "\n\tNegated it!\n\n\t\t"; PrintBits(); break;
-        case 5: LeftShift(); cout << "\n\tLeft Shifted it!\n\n\t\t"; PrintBits(); break;
-        case 6: RightShift(); cout << "\n\tRight Shifted it!\n\n\t\t"; PrintBits(); break;
-        default: cout << "\n\tInvalid choice!\n"; break;
+        std::cout << prompt;
+        std::cin >> value;
+
+        if (std::cin.fail())
+        {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "\tError: invalid input. Please enter a number.\n";
+            continue;
+        }
+
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if (value < minValue || value > maxValue)
+        {
+            std::cout << "\tError: value must be between " << minValue << " and " << maxValue << ".\n";
+            continue;
+        }
+
+        return value;
     }
-    cout << endl << endl;
-    system("pause"); // Pause the console
 }
 
-int validateInt() {
-    int x;
-    cin >> x;
-    // Validate the input
-    while (cin.fail())
+int promptBitIndex()
+{
+    return validateInt("\tChoose a bit index (0-31): ", MIN_BIT_INDEX, MAX_BIT_INDEX);
+}
+
+void printMenu(unsigned int currentValue)
+{
+    std::cout << "------------------------Bit Manipulation------------------------\n";
+    std::cout << "\tCurrent bitField = " << currentValue << "\n";
+    std::cout << "\tBits: ";
+    printBits(currentValue);
+    std::cout << "\n\n";
+    std::cout << "\t1) Turn on a bit\n";
+    std::cout << "\t2) Turn off a bit\n";
+    std::cout << "\t3) Toggle a bit\n";
+    std::cout << "\t4) Negate bitField\n";
+    std::cout << "\t5) Left shift bitField\n";
+    std::cout << "\t6) Right shift bitField\n";
+    std::cout << "\t7) Exit\n";
+}
+
+void printBits(unsigned int value)
+{
+    for (int i = 31; i >= 0; --i)
     {
-        cin.clear();
-        cin.ignore(INT_MAX, '\n');
-        cout << "\n\tError, invalid input please try again:  ";
-        cin >> x;
+        std::cout << ((value >> i) & 1);
     }
-    cin.ignore(INT_MAX, '\n');
-    return x; // Return the validated integer
 }
 
-void TurnOn(int bit) {
-    bitField = (bitField | (1 << bit)); // Turn on the specified bit
+unsigned int turnOn(unsigned int value, int bit)
+{
+    return value | (1u << bit);
 }
 
-void TurnOff(int bit) {
-    bitField = (bitField & ~(1 << bit)); // Turn off the specified bit
+unsigned int turnOff(unsigned int value, int bit)
+{
+    return value & ~(1u << bit);
 }
 
-void Toggle(int bit) {
-    bitField = (bitField ^ (1 << bit)); // Toggle the specified bit
+unsigned int toggle(unsigned int value, int bit)
+{
+    return value ^ (1u << bit);
 }
 
-void Negate() {
-    bitField = ~bitField; // Negate all bits
+unsigned int negateBits(unsigned int value)
+{
+    return ~value;
 }
 
-void LeftShift() {
-    bitField = bitField << 1; // Perform left shift operation
+unsigned int leftShift(unsigned int value)
+{
+    return value << 1;
 }
 
-void RightShift() {
-    bitField = bitField >> 1; // Perform right shift operation
-}
-
-void PrintBits() {
-    // Print all bits from most significant to the least significant
-    for (int i = 31; i >= 0; i--)
-    {
-        cout << ((bitField >> i) & 1);
-    }
+unsigned int rightShift(unsigned int value)
+{
+    return value >> 1;
 }

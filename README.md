@@ -1,21 +1,48 @@
 # Bit Manipulation in C++
 
-This is a simple console application that demonstrates various bit manipulation operations in C++. 
+This is a simple console application that demonstrates bit-level operations using an unsigned integer.
 
-## Code Explanation
+## Features
 
-- The program starts by including the `iostream` library for input/output operations and uses the standard namespace `std`.
+- Turn on a specific bit
+- Turn off a specific bit
+- Toggle a bit
+- Negate the entire bitfield
+- Shift left
+- Shift right
+- Display the current bitfield and its binary representation
 
-- A global variable `bitField` is defined and initialized with the value `2021`. This variable is used to perform the bit manipulation operations.
+## Build
 
-- Several function prototypes are declared for validating integer input and performing bit manipulation operations.
+### Using CMake
 
-- The `main` function starts by printing a menu to the console. The user is asked to choose an operation to perform and, for some operations, a bit index.
+```bash
+mkdir -p build
+cd build
+cmake ..
+cmake --build .
+```
 
-- Depending on the user's choice, the corresponding bit manipulation operation is performed on `bitField`. The result is then printed to the console.
+### Using g++ directly
 
-- The `validateInt` function ensures that the user's input is a valid integer. If the input is not valid, the user is asked to try again.
+```bash
+g++ -std=c++14 bit_manipulation.cpp -o bit_manipulation
+```
 
-- The `TurnOn`, `TurnOff`, `Toggle`, `Negate`, `LeftShift`, and `RightShift` functions perform the corresponding bit manipulation operations on `bitField`.
+## Run
 
-- The `PrintBits` function prints the bits of `bitField` from the most significant to the least significant.
+```bash
+./bit_manipulation
+```
+
+## Usage
+
+The program presents a menu that allows the user to perform bit operations on a 32-bit value.
+After each operation, the current value and its binary representation are shown.
+
+## Notes
+
+- Input is validated for both menu selection and bit index.
+- The bit index range is restricted to `0-31`.
+- `system("pause")` has been removed for portability.
+- A simple `CMakeLists.txt` is included for easier builds.
