@@ -1,0 +1,8 @@
+# clang-format style for BitOps: 4-space indent, Allman braces, 100 columns.
+Language: Cpp
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Allman
+AllowShortFunctionsOnASingleLine: None
+PointerAlignment: Left
