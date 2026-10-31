@@ -319,6 +319,24 @@ folded into Description, and the previous "What changed from the
 original" details live in `CHANGELOG.md` and here, not in the README —
 a README should describe the current project, not its autobiography.
 
+## Addendum 2026-10-31: tag-triggered release workflow
+
+The "Deliberately not changed" item above — no release-artifact
+workflow — is superseded by `.github/workflows/release.yml`, added
+after v1.1.0's code changes but before v1.1.0 was tagged, so it ships
+in v1.1.0 with no version bump. It follows the console-blackjack
+pattern: tags `v*.*.*` run the tests first (tag pushes do not trigger
+CI), build and test on Ubuntu/Windows/macOS, stage each binary plus
+the LICENSE, zip one per platform on the release job, and attach the
+zips plus `SHA256SUMS.txt` via `softprops/action-gh-release@v2` with
+generated notes; `-` suffix tags are pre-releases. A tag-vs-`CMakeLists.txt`
+version check fails the workflow early on a mismatch, and the README
+Deployment section now documents the tag-after-push ordering, the
+asset names, checksum verification, and the unsigned-binary
+SmartScreen/Gatekeeper note. The first Release run itself is unrun
+until `main` is pushed and `v1.1.0` is tagged — that run, not this
+review, is the gate for the workflow.
+
 ## Verification for v1.1.0
 
 From a fresh extraction of the delivered zip (see delivery notes):

@@ -14,6 +14,11 @@ All notable changes to BitOps are documented here. The format follows
 - `--help` / `-h` support; unknown arguments now fail with exit status 2.
 - AddressSanitizer + UndefinedBehaviorSanitizer job in CI (Linux).
 - Install rule for the executable (`cmake --install build`).
+- Tag-triggered release workflow (`.github/workflows/release.yml`):
+  pushing a `vX.Y.Z` tag checks it against `CMakeLists.txt`, runs the
+  tests, builds on Ubuntu/Windows/macOS, and creates a GitHub Release
+  with one zip per platform plus `SHA256SUMS.txt`; `-` suffix tags are
+  pre-releases.
 - This changelog and `REVIEW.md`.
 
 ### Changed

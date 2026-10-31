@@ -22,7 +22,9 @@ No third-party libraries are required. Tests are dependency-free and run under C
 
 ## Installation
 
-Clone the repository and build the Release configuration:
+Prebuilt binaries are available from [GitHub Releases](https://github.com/enonymous1/BitOps/releases), starting with v1.1.0: download the `bitops-<platform>.zip` for your system, unzip it, and run the binary inside. The binaries are unsigned, so Windows SmartScreen may warn and macOS Gatekeeper may block the first run; on macOS, `xattr -d com.apple.quarantine bit_manipulation-macos-arm64` removes the quarantine flag, or build from source below instead.
+
+Or clone the repository and build the Release configuration:
 
 ```bash
 git clone https://github.com/enonymous1/BitOps.git
@@ -108,13 +110,25 @@ If the menu grows past about eight operations, replace the switch with a data ta
 
 There is nothing to deploy. BitOps is a local command-line program: no server, no service, no database, no package registry, and no hosted demo.
 
-Releases are the distribution mechanism, and they ship source only:
+Releases are the distribution mechanism, driven by the tag-triggered workflow in `.github/workflows/release.yml`:
 
 1. Bump the version in `CMakeLists.txt` and add an entry to `CHANGELOG.md`.
 2. Push to `main` and let CI go green on all three operating systems.
-3. On GitHub, create a release from `main` with a `vX.Y.Z` tag. GitHub attaches a source archive automatically; no prebuilt binaries are published.
+3. Tag the pushed tip and push the tag — after pushing `main`, not before, because the workflow has to be in the tagged commit to run:
 
-CI builds and tests every push to `main` and every pull request, but it does not publish artifacts or create releases. Adding a release workflow that attaches Linux, Windows, and macOS binaries is a possible future step, not something this release does.
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The workflow first checks that the tag matches the version in `CMakeLists.txt` (a `-` suffix is allowed for pre-releases, e.g. `v1.2.0-rc1`) and runs the test suite. It then builds and tests on Ubuntu, Windows, and macOS, stages each platform's binary plus the LICENSE, and creates a GitHub Release with generated notes containing:
+
+- `bitops-linux-x64.zip` — `bit_manipulation` at the zip root
+- `bitops-windows-x64.zip` — `bit_manipulation.exe` at the zip root
+- `bitops-macos-arm64.zip` — `bit_manipulation` at the zip root
+- `SHA256SUMS.txt` — SHA-256 checksums for the three zips, verifiable with `sha256sum -c SHA256SUMS.txt` after downloading them into one directory
+
+Tags with a `-` suffix are marked as pre-releases. The binaries are unsigned: see the note in Installation about SmartScreen and Gatekeeper. CI itself (`.github/workflows/ci.yml`) builds and tests every push to `main` and every pull request, but does not publish anything — only a tag push creates a release.
 
 ## Sample session
 
