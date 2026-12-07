@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](CMakeLists.txt)
 
+![After a left shift: bitField 4046 with its 32-bit binary representation, above the operation menu](screenshots/session.png)
+
 ## Description
 
 BitOps is an interactive C++17 console demo for bit manipulation. Pick an operation from a menu and watch a 32-bit value and its binary representation change: set, clear, and toggle individual bits, negate the whole value, or shift it left and right.
@@ -95,6 +97,8 @@ Code follows the style in `.clang-format` (4-space indent, Allman braces, 100 co
 - `tests/test_bit_ops.cpp`, `tests/test_app.cpp` — dependency-free tests, run by CTest
 - `CMakeLists.txt` — C++17 build with per-target warnings (`-Wall -Wextra -Wpedantic`, `/W4` on MSVC)
 - `.github/workflows/ci.yml` — build + test on Ubuntu, Windows, and macOS, plus a sanitizer job on Linux
+- `docs/workflows.md` — what automation runs, when, and why
+- `screenshots/` — real terminal captures (see `screenshots/README.md`)
 - `CHANGELOG.md` — release history
 - `REVIEW.md` — the staff-level review of v1.0.0 and what v1.1.0 changed in response
 

@@ -3,6 +3,29 @@
 All notable changes to BitOps are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- GitHub Actions bumped to their Node 24 majors (checkout v7,
+  upload-artifact v7, download-artifact v8,
+  softprops/action-gh-release v3). Dependabot added: one grouped
+  monthly PR for Actions — the only ecosystem that applies, since
+  the program has zero dependencies. CI gained read-only
+  permissions and concurrency cancellation; the release step now
+  fails if no files match instead of publishing an empty release.
+  Version bumped to 1.1.1 for the next tag.
+
+### Added
+
+- `screenshots/session.png`: a real terminal capture after a left
+  shift (README hero), with capture notes in
+  `screenshots/README.md`.
+- `docs/workflows.md` explaining the CI, Release, and Dependabot
+  automation — triggers, permissions, and reasoning — with an
+  actions-used table (vendor, link, typical usage). To be updated
+  in the same commit as any workflow change.
+
 ## [1.1.0] - 2026-10-31
 
 ### Added
