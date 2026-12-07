@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(BitOps VERSION 1.1.0 LANGUAGES CXX)
+project(BitOps VERSION 1.1.1 LANGUAGES CXX)
 
 # Warnings are per-target, not global: add_compile_options would leak into
 # any project that adds this one with add_subdirectory, and would apply to

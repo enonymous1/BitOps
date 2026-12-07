@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Grouped on purpose: upload-artifact and download-artifact must
+  # move together (artifact format contract), and one combined PR
+  # is easier to review than one PR per action. Monthly is enough
+  # for this repo; security updates are not on this schedule. The
+  # program itself has zero dependencies, so github-actions is the
+  # only ecosystem that applies.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"

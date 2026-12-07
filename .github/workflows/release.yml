@@ -2,12 +2,12 @@ name: Release
 
 # Cutting a release is pushing a tag, AFTER pushing main:
 #   git push origin main
-#   git tag v1.1.0
-#   git push origin v1.1.0
+#   git tag v1.1.1
+#   git push origin v1.1.1
 # The tag must be pushed after main, because the workflow has to be in
 # the tagged commit to run at all. The tag must match the VERSION in
 # CMakeLists.txt (a '-' suffix is allowed for pre-releases, e.g.
-# v1.2.0-rc1 against VERSION 1.2.0); the check-tag job enforces this.
+# v1.1.1-rc.1 against VERSION 1.1.1); the check-tag job enforces this.
 #
 # Tag pushes do not trigger CI (it runs on pushes to main and pull
 # requests), so this workflow runs the test suite itself before
@@ -26,7 +26,7 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check tag matches CMake version
         env:
@@ -76,7 +76,7 @@ jobs:
             os: macos-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -111,7 +111,7 @@ jobs:
           ls "publish/${{ matrix.rid }}"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bitops-${{ matrix.rid }}
           path: publish/${{ matrix.rid }}
@@ -123,7 +123,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: bitops-*
           path: artifacts
@@ -142,11 +142,14 @@ jobs:
           ls -l ./*.zip SHA256SUMS.txt
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             ./*.zip
             SHA256SUMS.txt
           generate_release_notes: true
-          # Tags with a suffix (v1.2.0-rc1) are pre-releases.
+          # Tags with a suffix (v1.1.1-rc.1) are pre-releases.
           prerelease: ${{ contains(github.ref_name, '-') }}
+          # An empty release is a failed release: if the file globs
+          # match nothing, fail instead of publishing without assets.
+          fail_on_unmatched_files: true
